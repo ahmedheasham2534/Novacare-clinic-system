@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaCare Women's Clinic</title>
+ <link rel="icon" href="/logo.png" type="image">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="./CSS/all.css">
+<link rel="stylesheet" href="./CSS/all.min.css">
+<link rel="stylesheet" href="./CSS/styles.css">
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goPage('home')">
+      <div class="nav-logo-icon"><i class="fas fa-heartbeat"></i></div>
+      <div id="logo" class="nav-logo-text">
+        <span class="nav-logo-name">NovaCare</span>
+        <span class="nav-logo-sub">Women's Clinic</span>
+      </div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link active" id="nav-home" onclick="goPage('home')">Home</a>
+      <a class="nav-link" id="nav-book" onclick="goPage('booking')">Book Appointment</a>
+      <a class="nav-link" id="nav-contact" onclick="goPage('contact')">Contact</a>
+      <a class="nav-link" id="nav-admin" onclick="goPage('admin')" style="display:none">Admin</a>
+    </div>
+    <div class="nav-actions" id="navActions">
+      <button class="btn-ghost" id="navLoginBtn" onclick="goPage('login')">Login</button>
+      <button class="btn-primary" id="navBookBtn" onclick="goPage('booking')">Book Now</button>
+      <span id="navUserArea" style="display:none" class="flex items-center gap-2">
+        <div style="width:32px;height:32px;border-radius:10px;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;cursor:pointer;" onclick="goPage('dashboard')" id="navAvatar">MS</div>
+        <button class="btn-ghost" onclick="doLogout()" style="font-size:12px;padding:7px 14px;">Logout</button>
+      </span>
+    </div>
+    <div class="burger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-inner">
+      <div class="hero-content anim-slideRight">
+        <div class="hero-badge"><i class="fas fa-award"></i> Award-Winning Women's Healthcare Since 2008</div>
+        <h1>Expert Care for<br/><em>Every Woman,</em><br/>Every Stage.</h1>
+        <p class="hero-desc">Board-certified OB/GYN specialists providing compassionate, comprehensive care — from prenatal to postmenopausal health, with cutting-edge diagnostics and personalised treatment plans.</p>
+        <div class="hero-ctas">
+          <button class="btn-hero-primary" onclick="goPage('booking')">
+            <i class="fas fa-calendar-check"></i> Book Appointment
+          </button>
+          <button class="btn-hero-outline" onclick="scrollToSection('services')">
+            <i class="fas fa-stethoscope"></i> Our Services
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val">5,200+</div>
+            <div class="hero-stat-lbl">Patients Served</div>
+          </div>
+          <div class="hero-stat-div"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">98%</div>
+            <div class="hero-stat-lbl">Satisfaction Rate</div>
+          </div>
+          <div class="hero-stat-div"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">16+</div>
+            <div class="hero-stat-lbl">Years of Excellence</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual anim-slideLeft">
+        <div class="hero-cards-stack">
+          <div class="hero-card"><div class="hero-card-icon">🤰</div><div class="hero-card-title">Prenatal Care</div><div class="hero-card-desc">Expert monitoring every trimester</div></div>
+          <div class="hero-card"><div class="hero-card-icon">🔬</div><div class="hero-card-title">Advanced Diagnostics</div><div class="hero-card-desc">State-of-the-art imaging</div></div>
+          <div class="hero-card"><div class="hero-card-icon">💊</div><div class="hero-card-title">Fertility Treatment</div><div class="hero-card-desc">Personalised fertility plans</div></div>
+          <div class="hero-card"><div class="hero-card-icon">🩺</div><div class="hero-card-title">Gynecology</div><div class="hero-card-desc">Annual exams & screenings</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,60L1440,60L1440,15Q1200,60,720,20Q480,0,0,35Z" fill="#f7f9fc"/></svg>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-inner">
+      <div class="text-center mb-8">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Comprehensive Women's <em>Healthcare</em></h2>
+        <p class="section-desc" style="margin:0 auto;">From your first prenatal visit to menopausal care, we offer expert support at every stage of your life.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section class="section doctors-section">
+    <div class="section-inner">
+      <div class="text-center mb-8">
+        <div class="section-tag">Meet Our Team</div>
+        <h2 class="section-title">Our <em>Specialist</em> Physicians</h2>
+        <p class="section-desc" style="margin:0 auto;">Board-certified OB/GYN specialists with decades of combined experience and a shared commitment to your wellbeing.</p>
+      </div>
+      <div class="doctors-grid" id="doctorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-section">
+    <div class="section-inner">
+      <div class="text-center mb-8">
+        <div style="display:inline-block;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:14px;">Patient Stories</div>
+        <h2 style="font-family:var(--display);font-size:clamp(30px,4vw,46px);color:#fff;margin-bottom:8px;">What Our Patients <em style="color:#7ee8de;">Say</em></h2>
+        <p style="color:rgba(255,255,255,.6);font-size:15px;">Real experiences from the women we've had the privilege to care for.</p>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="section-inner">
+      <div class="cta-box">
+        <div class="cta-text">
+          <h2>Ready to Get Started?</h2>
+          <p>Book your appointment today. Same-day slots available for urgent consultations.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn-cta-white" onclick="goPage('booking')"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+          <a href="https://wa.me/+12025550100" class="btn-cta-wa" target="_blank"><i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">NovaCare</div>
+          <p class="footer-brand-desc">Dedicated to providing compassionate, expert women's healthcare with a commitment to clinical excellence and personalised care.</p>
+          <div class="footer-socials">
+            <div class="footer-social"><i class="fab fa-facebook-f"></i></div>
+            <div class="footer-social"><i class="fab fa-instagram"></i></div>
+            <div class="footer-social"><i class="fab fa-twitter"></i></div>
+            <div class="footer-social"><i class="fab fa-linkedin-in"></i></div>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul>
+          <li><a>Prenatal Care</a></li><li><a>Gynecology</a></li>
+          <li><a>Fertility Treatment</a></li><li><a>Ultrasound</a></li>
+          <li><a>Menopause Care</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul>
+          <li><a onclick="goPage('home')">Home</a></li>
+          <li><a onclick="goPage('booking')">Book Appointment</a></li>
+          <li><a onclick="goPage('login')">Patient Portal</a></li>
+          <li><a onclick="goPage('contact')">Contact Us</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul>
+          <li><a>123 Wellness Blvd, NY 10001</a></li>
+          <li><a>+1 (202) 555-0100</a></li>
+          <li><a>care@novacare.com</a></li>
+          <li><a>Mon–Fri: 8AM–6PM</a></li>
+          <li><a>Sat: 9AM–2PM</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 NovaCare Women's Clinic. All rights reserved. HIPAA Compliant.</span>
+        <div class="flex gap-3"><a style="font-size:12px;color:rgba(255,255,255,.35);">Privacy Policy</a><a style="font-size:12px;color:rgba(255,255,255,.35);">Terms</a><a style="font-size:12px;color:rgba(255,255,255,.35);">HIPAA Notice</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card anim-fadeUp">
+      <div class="auth-header">
+        <div style="width:48px;height:48px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:2px solid rgba(255,255,255,.3);"><i class="fas fa-heartbeat" style="font-size:20px;color:#fff;"></i></div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your NovaCare account</p>
+      </div>
+      <div class="auth-body">
+        <div class="demo-hint">
+          <strong>Demo Credentials:</strong><br>
+          Patient: <strong>patient@novacare.com</strong> / <strong>password</strong><br>
+          Admin: <strong>admin@novacare.com</strong> / <strong>admin123</strong>
+        </div>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap" style="position:relative;">
+              <i class="fas fa-lock"></i>
+              <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required style="padding-left:38px;padding-right:44px;">
+              <button type="button" onclick="togglePassword('loginPassword','eyeLogin')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;background:none;border:none;cursor:pointer;"><i class="fas fa-eye" id="eyeLogin"></i></button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mb-4" style="justify-content:space-between;">
+            <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--teal);"> Remember me</label>
+            <a style="font-size:13px;color:var(--teal);font-weight:700;cursor:pointer;">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-submit" id="loginBtn">
+            <span id="loginBtnText"><i class="fas fa-sign-in-alt"></i> Sign In</span>
+          </button>
+        </form>
+        <div class="auth-footer">Don't have an account? <a onclick="goPage('register')">Create one free</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ REGISTER PAGE ═══════════════ -->
+<div class="page" id="page-register">
+  <div class="auth-page">
+    <div class="auth-card anim-fadeUp" style="max-width:560px;">
+      <div class="auth-header">
+        <div style="width:48px;height:48px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:2px solid rgba(255,255,255,.3);"><i class="fas fa-user-plus" style="font-size:20px;color:#fff;"></i></div>
+        <h2>Create Account</h2>
+        <p>Join NovaCare for expert women's healthcare</p>
+      </div>
+      <div class="auth-body">
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-control" id="regFirst" placeholder="Jane" required>
+              <div class="field-error" id="errFirst" style="display:none;"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="regLast" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap"><i class="fas fa-envelope"></i><input type="email" class="form-control" id="regEmail" placeholder="jane@example.com" required></div>
+            <div class="field-error" id="errEmail" style="display:none;"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" id="regDob" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <div class="input-icon-wrap"><i class="fas fa-phone"></i><input type="tel" class="form-control" id="regPhone" placeholder="+1 (555) 000-0000"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap"><i class="fas fa-lock"></i><input type="password" class="form-control" id="regPassword" placeholder="Min 8 chars, uppercase & number" required oninput="checkPwdStrength(this.value)"></div>
+            <div class="password-strength mt-4"><div class="password-strength-bar" id="pwdBar" style="width:0;background:var(--rose);"></div></div>
+            <div id="pwdStrengthLabel" style="font-size:11px;margin-top:4px;color:var(--muted);"></div>
+            <div class="field-error" id="errPwd" style="display:none;"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-icon-wrap"><i class="fas fa-lock"></i><input type="password" class="form-control" id="regConfirm" placeholder="Repeat your password" required></div>
+            <div class="field-error" id="errConfirm" style="display:none;"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:20px;">
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;line-height:1.5;">
+              <input type="checkbox" id="regTerms" style="accent-color:var(--teal);margin-top:2px;" required>
+              I agree to the <a style="color:var(--teal);font-weight:700;">Terms of Service</a> and <a style="color:var(--teal);font-weight:700;">Privacy Policy</a>. My information is protected under HIPAA.
+            </label>
+            <div class="field-error" id="errTerms" style="display:none;"></div>
+          </div>
+          <button type="submit" class="btn-submit" id="regBtn">
+            <span id="regBtnText"><i class="fas fa-user-plus"></i> Create Account</span>
+          </button>
+        </form>
+        <div class="auth-footer">Already have an account? <a onclick="goPage('login')">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BOOKING PAGE ═══════════════ -->
+<div class="page" id="page-booking">
+  <div class="booking-page">
+    <div class="booking-inner">
+      <div class="booking-hero anim-fadeUp">
+        <div><i class="fas fa-calendar-check" style="font-size:32px;margin-bottom:10px;opacity:.7;"></i></div>
+        <h1>Book Your Appointment</h1>
+        <p>Choose your service, pick a convenient time, and we'll confirm within minutes.</p>
+      </div>
+      <div class="stepper" id="stepper">
+        <div class="step active" id="step1"><div class="step-num"><i class="fas fa-stethoscope"></i></div><div class="step-lbl">Service</div></div>
+        <div class="step" id="step2"><div class="step-num">2</div><div class="step-lbl">Date & Time</div></div>
+        <div class="step" id="step3"><div class="step-num">3</div><div class="step-lbl">Details</div></div>
+        <div class="step" id="step4"><div class="step-num">4</div><div class="step-lbl">Confirm</div></div>
+      </div>
+      <div id="bookingContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD PAGE ═══════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-nav">
+        <div class="sidebar-section-lbl">Patient Portal</div>
+        <div class="sidebar-item active" id="sdb-overview" onclick="switchDashTab('overview')"><i class="fas fa-th-large"></i> Overview</div>
+        <div class="sidebar-item" id="sdb-appointments" onclick="switchDashTab('appointments')"><i class="fas fa-calendar-alt"></i> Appointments</div>
+        <div class="sidebar-item" id="sdb-history" onclick="switchDashTab('history')"><i class="fas fa-history"></i> History</div>
+        <div class="sidebar-item" id="sdb-profile" onclick="switchDashTab('profile')"><i class="fas fa-user-circle"></i> Profile</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item" onclick="goPage('booking')"><i class="fas fa-plus-circle"></i> New Appointment</div>
+        <div class="sidebar-item" onclick="openChat()"><i class="fas fa-comment-dots"></i> Support Chat <span class="badge">1</span></div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-item" style="color:var(--rose);" onclick="doLogout()"><i class="fas fa-sign-out-alt" style="color:var(--rose);"></i> Sign Out</div>
+      </div>
+    </aside>
+    <main class="dash-content">
+      <!-- Overview -->
+      <div class="dash-tab active" id="tab-overview">
+        <div class="dash-page-title">Welcome back, <span id="dashUserName">Emma</span> 👋</div>
+        <div class="dash-page-sub" id="dashDate"></div>
+        <div class="stats-grid" id="dashStats"></div>
+        <div class="grid-2">
+          <div>
+            <h3 style="font-weight:700;font-size:15px;margin-bottom:14px;">Upcoming Appointments</h3>
+            <div id="dashUpcoming"></div>
+          </div>
+          <div>
+            <h3 style="font-weight:700;font-size:15px;margin-bottom:14px;">Quick Actions</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;" id="quickActions"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Appointments -->
+      <div class="dash-tab" id="tab-appointments">
+        <div class="dash-page-title">My Appointments</div>
+        <div class="dash-page-sub">Manage and view all your upcoming appointments</div>
+        <div class="data-table-wrap"><div id="patientApptsTable"></div></div>
+      </div>
+      <!-- History -->
+      <div class="dash-tab" id="tab-history">
+        <div class="dash-page-title">Appointment History</div>
+        <div class="dash-page-sub">Your past visits and consultations</div>
+        <div id="historyList"></div>
+      </div>
+      <!-- Profile -->
+      <div class="dash-tab" id="tab-profile">
+        <div class="dash-page-title">My Profile</div>
+        <div class="dash-page-sub">Manage your personal information and preferences</div>
+        <div class="grid-2">
+          <div id="profileCard"></div>
+          <div id="profileForm"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN DASHBOARD ═══════════════ -->
+<div class="page" id="page-admin">
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-nav">
+        <div class="sidebar-section-lbl">Admin Panel</div>
+        <div class="sidebar-item active" id="asdb-overview" onclick="switchAdminTab('overview')"><i class="fas fa-chart-pie"></i> Dashboard</div>
+        <div class="sidebar-item" id="asdb-appointments" onclick="switchAdminTab('appointments')"><i class="fas fa-calendar-alt"></i> Appointments</div>
+        <div class="sidebar-item" id="asdb-patients" onclick="switchAdminTab('patients')"><i class="fas fa-users"></i> Patients</div>
+        <div class="sidebar-item" id="asdb-chat" onclick="switchAdminTab('chat')"><i class="fas fa-comments"></i> Support Chat <span class="badge">2</span></div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item" id="asdb-settings" onclick="switchAdminTab('settings')"><i class="fas fa-cog"></i> Settings</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-item" style="color:var(--rose);" onclick="doLogout()"><i class="fas fa-sign-out-alt" style="color:var(--rose);"></i> Sign Out</div>
+      </div>
+    </aside>
+    <main class="dash-content">
+      <!-- Admin Overview -->
+      <div class="dash-tab active" id="atab-overview">
+        <div class="dash-page-title">Admin Dashboard</div>
+        <div class="dash-page-sub" id="adminDate"></div>
+        <div class="stats-grid" id="adminStats"></div>
+        <div class="grid-2 mt-6">
+          <div class="data-table-wrap"><div class="table-toolbar"><span class="table-title">Recent Appointments</span><button class="btn-primary" style="font-size:12px;padding:7px 14px;" onclick="switchAdminTab('appointments')">View All</button></div><div id="adminRecentApts"></div></div>
+          <div id="adminActivityFeed"></div>
+        </div>
+      </div>
+      <!-- Admin Appointments -->
+      <div class="dash-tab" id="atab-appointments">
+        <div class="dash-page-title">Appointment Management</div>
+        <div class="dash-page-sub">Review, confirm, or reschedule patient appointments</div>
+        <div class="data-table-wrap"><div class="table-toolbar">
+          <span class="table-title">All Appointments</span>
+          <div class="flex gap-2">
+            <div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="Search…" oninput="filterAdminApts(this.value)"></div>
+            <select class="status-select" onchange="filterAdminAptsByStatus(this.value)"><option value="">All Status</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+          </div>
+        </div><div id="adminAptsTable"></div></div>
+      </div>
+      <!-- Admin Patients -->
+      <div class="dash-tab" id="atab-patients">
+        <div class="dash-page-title">Patient Management</div>
+        <div class="dash-page-sub">View and manage registered patient profiles</div>
+        <div class="data-table-wrap"><div class="table-toolbar"><span class="table-title">All Patients</span><div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="Search patients…" oninput="filterPatients(this.value)"></div></div><div id="adminPatientsTable"></div></div>
+      </div>
+      <!-- Admin Chat -->
+      <div class="dash-tab" id="atab-chat">
+        <div class="dash-page-title">Support Chat</div>
+        <div class="dash-page-sub">Manage patient inquiries in real time</div>
+        <div class="admin-chat-layout" id="adminChatLayout"></div>
+      </div>
+      <!-- Admin Settings -->
+      <div class="dash-tab" id="atab-settings">
+        <div class="dash-page-title">Clinic Settings</div>
+        <div class="dash-page-sub">Configure clinic details, schedules, and system preferences</div>
+        <div id="settingsContent"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-inner">
+      <div class="contact-hero anim-fadeUp">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">We're Here to <em>Help</em></h2>
+        <p class="section-desc">Have a question or need to schedule a consultation? Reach out and our team will respond promptly.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info anim-slideRight">
+            <h3>Contact Information</h3>
+            <p>Our care coordinators are available Monday through Saturday. For emergencies, please call us directly.</p>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-item-label">Address</div><div class="contact-item-val">123 Wellness Blvd, Suite 400<br>New York, NY 10001</div></div></div>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div><div><div class="contact-item-label">Phone</div><div class="contact-item-val">+1 (202) 555-0100</div></div></div>
+            <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-val">care@novacare.com</div></div></div>
+            <div class="hours-grid">
+              <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">8:00 AM – 6:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 2:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+            </div>
+            <a href="https://wa.me/+12025550100" target="_blank" class="wa-btn"><i class="fab fa-whatsapp" style="font-size:20px;"></i> Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <div class="contact-form-card anim-slideLeft">
+            <h3>Send a Message</h3>
+            <p>Fill out the form and we'll get back to you within 24 hours.</p>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-control" id="ctFirst" placeholder="Jane" required></div>
+                <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-control" id="ctLast" placeholder="Doe" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Email</label><div class="input-icon-wrap"><i class="fas fa-envelope"></i><input type="email" class="form-control" id="ctEmail" placeholder="jane@example.com" required></div></div>
+              <div class="form-group"><label class="form-label">Phone (Optional)</label><div class="input-icon-wrap"><i class="fas fa-phone"></i><input type="tel" class="form-control" id="ctPhone" placeholder="+1 (555) 000-0000"></div></div>
+              <div class="form-group"><label class="form-label">Subject</label>
+                <select class="form-control" id="ctSubject" required>
+                  <option value="">-- Select a topic --</option>
+                  <option>General Inquiry</option>
+                  <option>Book Appointment</option>
+                  <option>Insurance Questions</option>
+                  <option>Medical Records</option>
+                  <option>Emergency Query</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" id="ctMessage" rows="4" placeholder="How can we help you today?" required style="resize:vertical;"></textarea></div>
+              <button type="submit" class="btn-submit" id="ctBtn">
+                <span id="ctBtnText"><i class="fas fa-paper-plane"></i> Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAT WIDGET ═══════════════ -->
+<div class="chat-widget-fab" onclick="openChat()" id="chatFab">
+  <i class="fas fa-comment-dots"></i>
+  <div class="chat-widget-unread" id="chatUnread" style="display:none;">1</div>
+</div>
+<div class="chat-widget-box" id="chatBox">
+  <div class="chat-widget-header">
+    <div class="chat-widget-avatar">💬</div>
+    <div>
+      <div class="chat-widget-name">NovaCare Support</div>
+      <div class="chat-widget-status">Online — Typically replies in minutes</div>
+    </div>
+    <span class="chat-close" onclick="closeChat()"><i class="fas fa-times"></i></span>
+  </div>
+  <div class="chat-quick-replies" id="chatQuickReplies">
+    <div class="qr-chip" onclick="sendQuickReply('📅 Book appointment')">📅 Book appointment</div>
+    <div class="qr-chip" onclick="sendQuickReply('🕐 Clinic hours')">🕐 Clinic hours</div>
+    <div class="qr-chip" onclick="sendQuickReply('💳 Insurance info')">💳 Insurance</div>
+    <div class="qr-chip" onclick="sendQuickReply('🩺 Services offered')">🩺 Services</div>
+    <div class="qr-chip" onclick="sendQuickReply('📋 Medical records')">📋 Records</div>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-wrap">
+    <textarea class="chat-text-input" id="chatInput" placeholder="Type your message…" rows="1" onkeydown="chatKeyDown(event)" oninput="autoResizeChatInput(this)"></textarea>
+    <button class="chat-send-btn" onclick="sendChatMsg()" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST CONTAINER ═══════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════ LOADING OVERLAY ═══════════════ -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none;">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">Loading…</div>
+</div>
+
+<script src="./JS/script.js">
+
+</script>
+</body>
+</html>
